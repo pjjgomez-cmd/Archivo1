@@ -17,12 +17,22 @@ void pedirDatos()
 {
     for( int i = 0; i < 10; i++ )
     {
+        Console.Write($" Registro #{i}");
         Console.Write("Nombre: ");
         estudiantes[i].nombre = Console.ReadLine()!;
         Console.Write("Carrera: ");
         estudiantes[i].carrera = Console.ReadLine()!;
         Console.Write("Promedio: ");
-        estudiantes[i].promedio = Convert.ToDouble(Console.ReadLine());
+        estudiantes[i].promedio = Convert.ToDouble(Console.ReadLine()!);
+    }
+}
+
+void guardarArchivo()
+{
+    StreamWriter archivo = new StreamWriter("C:\registro\registro.csv");
+    for(int i = 0; i < 10; i++)
+    {
+        archivo.WriteLine(estudiantes[i].nombre + ";" + estudiantes[i].carrera + ";" + estudiantes[i].promedio);
     }
 }
 
@@ -41,7 +51,7 @@ void main()
                 mostrarDatos();
                 break;
             case 3:
-                Console.WriteLine("Saliendo...");
+                guardarArchivo();
                 break;
             default:
                 Console.WriteLine("Opción no válida");
